@@ -1,0 +1,12 @@
+.dockerignore
+.venv
+.git
+.gitignore
+.pytest_cache
+**/__pycache__
+data/chroma
+data/resolveai.db
+data/eval/hf_run.log
+.env
+tests
+docs/screenshots

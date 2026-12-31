@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+data/chroma/
+data/resolveai.db
+data/resolveai.db-*
+data/eval/hf_run.log
+.streamlit/
+.DS_Store
+Thumbs.db

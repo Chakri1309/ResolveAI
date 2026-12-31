@@ -1,0 +1,4202 @@
+{
+  "summary": {
+    "provider": "offline",
+    "model": "offline extractive",
+    "prompt_version": "v2",
+    "generated_at": "2026-12-31T05:35:29+00:00",
+    "metrics": {
+      "provider": "offline",
+      "model": "offline extractive",
+      "prompt_version": "v2",
+      "questions": 45,
+      "answerable_questions": 34,
+      "unanswerable_questions": 11,
+      "retrieval_k": 5,
+      "retrieval": {
+        "hit_rate": 1.0,
+        "mrr": 1.0,
+        "recall": 0.9539,
+        "mean_contexts": 4.56
+      },
+      "final": {
+        "answered_answerable": 34,
+        "answer_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "correct_refusals": 11,
+        "correct_refusal_rate": 1.0,
+        "full_correct": 34,
+        "full_correct_rate": 1.0,
+        "keyword_recall": 1.0,
+        "decision_accuracy": 1.0,
+        "grounding_units": 79,
+        "cited_units": 79,
+        "supported_units": 79,
+        "faithfulness": 1.0,
+        "citation_coverage": 1.0,
+        "hallucination_count": 0,
+        "hallucination_rate": 0.0,
+        "fallback_count": 0,
+        "fallback_rate": 0.0
+      },
+      "raw": {
+        "non_refusals": 34,
+        "valid_citations": 34,
+        "citation_adherence": 1.0,
+        "supported_non_refusals": 34,
+        "supported_rate": 1.0,
+        "full_correct": 34,
+        "full_correct_rate": 1.0,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": 0.0,
+        "hallucination_count": 0,
+        "hallucination_rate": 0.0
+      },
+      "latency_ms": {
+        "retrieval_mean": 45.6,
+        "mean": 49.3,
+        "p50": 49.6,
+        "p95": 53.1,
+        "max": 54.6
+      },
+      "categories": {
+        "product_manual": {
+          "n": 18,
+          "answerable": 18,
+          "answered": 18,
+          "full_correct": 18,
+          "refused": 0,
+          "full_correct_rate": 1.0,
+          "answer_rate": 1.0
+        },
+        "warranty": {
+          "n": 4,
+          "answerable": 4,
+          "answered": 4,
+          "full_correct": 4,
+          "refused": 0,
+          "full_correct_rate": 1.0,
+          "answer_rate": 1.0
+        },
+        "policy": {
+          "n": 12,
+          "answerable": 12,
+          "answered": 12,
+          "full_correct": 12,
+          "refused": 0,
+          "full_correct_rate": 1.0,
+          "answer_rate": 1.0
+        },
+        "unanswerable": {
+          "n": 11,
+          "answerable": 0,
+          "answered": 0,
+          "full_correct": 0,
+          "refused": 11,
+          "full_correct_rate": null,
+          "answer_rate": null,
+          "refusal_rate": 1.0
+        }
+      }
+    },
+    "settings": {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "retrieval_k": 5,
+      "min_relevance": 0.28,
+      "chunk_size": 1000,
+      "chunk_overlap": 150
+    }
+  },
+  "items": [
+    {
+      "id": "Q01",
+      "question": "What is the water tank capacity of the AeroBrew Pro?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf"
+      ],
+      "reference_answer": "The AeroBrew Pro water tank holds 1.5 L, with MIN (300 ml) and MAX fill lines.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          3,
+          4,
+          4,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 47.6
+      },
+      "final": {
+        "answer": "Water tank: 1.5 L, with MIN (300 ml) and MAX fill lines. [1] Capacity: 1.5 L glass carafe, enough for up to 12 cups at 150 ml each. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "aerobrew_pro_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.6832,
+            "snippet": "AeroBrew Pro Coffee Maker - User Manual Model AB-PRO-200 | Product manual | Version 3.1 | December 2026 Model AB-PRO-200. The AeroBrew Pro is a programmable drip coffee maker with a 1.5 L glass carafe, a reusable mesh fi..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 2,
+          "cited_units": 2,
+          "supported_units": 2,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Water tank: 1.5 L, with MIN (300 ml) and MAX fill lines."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Capacity: 1.5 L glass carafe, enough for up to 12 cups at 150 ml each."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 52.6
+      },
+      "raw": {
+        "answer": "Water tank: 1.5 L, with MIN (300 ml) and MAX fill lines. [1] Capacity: 1.5 L glass carafe, enough for up to 12 cups at 150 ml each. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 52.6
+    },
+    {
+      "id": "Q02",
+      "question": "What is the rated power and voltage of the AeroBrew Pro?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf"
+      ],
+      "reference_answer": "The AeroBrew Pro is rated at 1200 W and 220-240 V, 50/60 Hz.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "warranty_policy.pdf",
+          "purezone_p2_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "warranty_policy.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          1,
+          5,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 45.1
+      },
+      "final": {
+        "answer": "Power: 1200 W; rated voltage 220-240 V, 50/60 Hz. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "aerobrew_pro_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.6626,
+            "snippet": "AeroBrew Pro Coffee Maker - User Manual Model AB-PRO-200 | Product manual | Version 3.1 | December 2026 Model AB-PRO-200. The AeroBrew Pro is a programmable drip coffee maker with a 1.5 L glass carafe, a reusable mesh fi..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Power: 1200 W; rated voltage 220-240 V, 50/60 Hz."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.1
+      },
+      "raw": {
+        "answer": "Power: 1200 W; rated voltage 220-240 V, 50/60 Hz. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.1
+    },
+    {
+      "id": "Q03",
+      "question": "How often should I descale the AeroBrew Pro?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf",
+        "faqs.pdf"
+      ],
+      "reference_answer": "Descale every 30 days or after 30 brew cycles, whichever comes first.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "warranty_policy.pdf",
+          "warranty_policy.pdf"
+        ],
+        "pages": [
+          4,
+          4,
+          4,
+          1,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 43.8
+      },
+      "final": {
+        "answer": "Descale every 30 days or after 30 brew cycles, whichever comes first. [1] Use equal parts white vinegar and cold water, let it stand for 30 minutes, finish the cycle and then run two full water-only cycles. [1] Press and hold DESCALE for 3 seconds to reset the reminder. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 4,
+            "chunk_index": 23,
+            "score": 0.9149,
+            "snippet": "Q: How often should I descale the AeroBrew Pro? Descale every 30 days or after 30 brew cycles, whichever comes first. Use equal parts white vinegar and cold water, let it stand for 30 minutes, finish the cycle and then r..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 3,
+          "cited_units": 3,
+          "supported_units": 3,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Descale every 30 days or after 30 brew cycles, whichever comes first."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Use equal parts white vinegar and cold water, let it stand for 30 minutes, finish the cycle and then run two full water-only cycles."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Press and hold DESCALE for 3 seconds to reset the reminder."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 47.8
+      },
+      "raw": {
+        "answer": "Descale every 30 days or after 30 brew cycles, whichever comes first. [1] Use equal parts white vinegar and cold water, let it stand for 30 minutes, finish the cycle and then run two full water-only cycles. [1] Press and hold DESCALE for 3 seconds to reset the reminder. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 47.8
+    },
+    {
+      "id": "Q04",
+      "question": "What is the replacement carafe part number for the AeroBrew Pro?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf",
+        "faqs.pdf"
+      ],
+      "reference_answer": "The genuine replacement carafe part number is AB-CAR-15.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "faqs.pdf",
+          "warranty_policy.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          4,
+          1,
+          5,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 45.8
+      },
+      "final": {
+        "answer": "Replacement carafe: genuine part AB-CAR-15, available through Haven Home Support. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "aerobrew_pro_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 1,
+            "score": 0.6826,
+            "snippet": "bullet Warranty: 2-year limited warranty. Activation within 30 days of delivery is required. bullet Replacement carafe: genuine part AB-CAR-15, available through Haven Home Support. In the box bullet AeroBrew Pro coffee ..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Replacement carafe: genuine part AB-CAR-15, available through Haven Home Support."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 52.3
+      },
+      "raw": {
+        "answer": "Replacement carafe: genuine part AB-CAR-15, available through Haven Home Support. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 52.3
+    },
+    {
+      "id": "Q05",
+      "question": "How long does the AeroBrew Pro keep coffee warm?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf"
+      ],
+      "reference_answer": "The keep-warm plate holds coffee at 75-80 C for up to 2 hours, then shuts off automatically.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          3,
+          1,
+          5,
+          4,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 46.6
+      },
+      "final": {
+        "answer": "Keep-warm plate: holds coffee at 75-80 C for up to 2 hours, then shuts off automatically. [2]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 2,
+            "source": "aerobrew_pro_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.7706,
+            "snippet": "AeroBrew Pro Coffee Maker - User Manual Model AB-PRO-200 | Product manual | Version 3.1 | December 2026 Model AB-PRO-200. The AeroBrew Pro is a programmable drip coffee maker with a 1.5 L glass carafe, a reusable mesh fi..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 2,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Keep-warm plate: holds coffee at 75-80 C for up to 2 hours, then shuts off automatically."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 53.1
+      },
+      "raw": {
+        "answer": "Keep-warm plate: holds coffee at 75-80 C for up to 2 hours, then shuts off automatically. [2]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 53.1
+    },
+    {
+      "id": "Q06",
+      "question": "What brew strengths does the AeroBrew Pro offer?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf"
+      ],
+      "reference_answer": "The AeroBrew Pro offers Regular and Bold brew strengths.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "faqs.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          3,
+          4,
+          3,
+          5
+        ],
+        "context_count": 5,
+        "latency_ms": 46.1
+      },
+      "final": {
+        "answer": "Brew strengths: Regular and Bold. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "aerobrew_pro_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.7893,
+            "snippet": "AeroBrew Pro Coffee Maker - User Manual Model AB-PRO-200 | Product manual | Version 3.1 | December 2026 Model AB-PRO-200. The AeroBrew Pro is a programmable drip coffee maker with a 1.5 L glass carafe, a reusable mesh fi..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Brew strengths: Regular and Bold."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.1
+      },
+      "raw": {
+        "answer": "Brew strengths: Regular and Bold. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.1
+    },
+    {
+      "id": "Q07",
+      "question": "How long does the anti-drip valve pause the flow?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf"
+      ],
+      "reference_answer": "The anti-drip valve pauses the flow for up to 30 seconds.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          3
+        ],
+        "context_count": 1,
+        "latency_ms": 45.0
+      },
+      "final": {
+        "answer": "The anti-drip valve pauses the flow for up to 30 seconds. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "aerobrew_pro_user_manual.pdf",
+            "page": 3,
+            "chunk_index": 5,
+            "score": 0.6549,
+            "snippet": "time, then press TIMER again to activate. The TIMER icon stays on. The AeroBrew Pro brews at that time every day until you cancel the timer by pressing TIMER once. Brewing coffee bullet Press STRENGTH to choose Regular o..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "The anti-drip valve pauses the flow for up to 30 seconds."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 47.0
+      },
+      "raw": {
+        "answer": "The anti-drip valve pauses the flow for up to 30 seconds. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 47.0
+    },
+    {
+      "id": "Q08",
+      "question": "What is the cup capacity of the AeroBrew Pro?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf"
+      ],
+      "reference_answer": "The 1.5 L glass carafe holds enough for up to 12 cups at 150 ml each.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "faqs.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          3,
+          3,
+          4,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 43.6
+      },
+      "final": {
+        "answer": "Capacity: 1.5 L glass carafe, enough for up to 12 cups at 150 ml each. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "aerobrew_pro_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.7316,
+            "snippet": "AeroBrew Pro Coffee Maker - User Manual Model AB-PRO-200 | Product manual | Version 3.1 | December 2026 Model AB-PRO-200. The AeroBrew Pro is a programmable drip coffee maker with a 1.5 L glass carafe, a reusable mesh fi..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Capacity: 1.5 L glass carafe, enough for up to 12 cups at 150 ml each."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 47.6
+      },
+      "raw": {
+        "answer": "Capacity: 1.5 L glass carafe, enough for up to 12 cups at 150 ml each. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 47.6
+    },
+    {
+      "id": "Q09",
+      "question": "What are the timer options on the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "The timer can be set to 2, 4 or 8 hours, or continuous operation.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "context_count": 5,
+        "latency_ms": 44.6
+      },
+      "final": {
+        "answer": "Timer: 2, 4 or 8 hours, or continuous operation. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 1,
+            "score": 0.6861,
+            "snippet": "bullet Timer: 2, 4 or 8 hours, or continuous operation. bullet Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation. bullet Warranty: 2-year limit..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Timer: 2, 4 or 8 hours, or continuous operation."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 49.1
+      },
+      "raw": {
+        "answer": "Timer: 2, 4 or 8 hours, or continuous operation. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 49.1
+    },
+    {
+      "id": "Q10",
+      "question": "What is the CADR of the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "The Clean Air Delivery Rate (CADR) is 230 m3/h for fine particles.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "warranty_policy.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          4,
+          1,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 48.1
+      },
+      "final": {
+        "answer": "Clean Air Delivery Rate (CADR): 230 m3/h for fine particles. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.708,
+            "snippet": "PureZone P2 Air Purifier - User Manual Model PZ-P2 | Product manual | Version 2.4 | December 2026 Model PZ-P2. The PureZone P2 is a three-stage HEPA air purifier for bedrooms, living rooms and home offices. It combines a..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Clean Air Delivery Rate (CADR): 230 m3/h for fine particles."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 53.1
+      },
+      "raw": {
+        "answer": "Clean Air Delivery Rate (CADR): 230 m3/h for fine particles. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 53.1
+    },
+    {
+      "id": "Q11",
+      "question": "What is the weight of the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "The PureZone P2 weighs 4.6 kg.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "returns_and_refunds_policy.pdf",
+          "purezone_p2_user_manual.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          2,
+          1,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 46.1
+      },
+      "final": {
+        "answer": "Dimensions: 28 cm wide x 28 cm deep x 52 cm high | Weight: 4.6 kg. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 1,
+            "score": 0.5798,
+            "snippet": "bullet Timer: 2, 4 or 8 hours, or continuous operation. bullet Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation. bullet Warranty: 2-year limit..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Dimensions: 28 cm wide x 28 cm deep x 52 cm high | Weight: 4.6 kg."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 50.1
+      },
+      "raw": {
+        "answer": "Dimensions: 28 cm wide x 28 cm deep x 52 cm high | Weight: 4.6 kg. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 50.1
+    },
+    {
+      "id": "Q12",
+      "question": "What is the noise level of the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "The noise level ranges from 24 dB (Sleep) to 52 dB (High).",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          4,
+          4
+        ],
+        "context_count": 4,
+        "latency_ms": 42.6
+      },
+      "final": {
+        "answer": "Noise level: 24 dB (Sleep) to 52 dB (High). [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 1,
+            "score": 0.6292,
+            "snippet": "bullet Timer: 2, 4 or 8 hours, or continuous operation. bullet Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation. bullet Warranty: 2-year limit..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Noise level: 24 dB (Sleep) to 52 dB (High)."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 45.6
+      },
+      "raw": {
+        "answer": "Noise level: 24 dB (Sleep) to 52 dB (High). [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 45.6
+    },
+    {
+      "id": "Q13",
+      "question": "How loud is the PureZone P2 in Sleep mode?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "Sleep mode runs at 24 dB.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "context_count": 4,
+        "latency_ms": 42.6
+      },
+      "final": {
+        "answer": "Noise level: 24 dB (Sleep) to 52 dB (High). [2]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 2,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 1,
+            "score": 0.4818,
+            "snippet": "bullet Timer: 2, 4 or 8 hours, or continuous operation. bullet Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation. bullet Warranty: 2-year limit..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 2,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Noise level: 24 dB (Sleep) to 52 dB (High)."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 47.2
+      },
+      "raw": {
+        "answer": "Noise level: 24 dB (Sleep) to 52 dB (High). [2]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 47.2
+    },
+    {
+      "id": "Q14",
+      "question": "What is the room coverage of the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "Room coverage is up to 40 m2 (about 430 sq ft) with 4 air changes per hour.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "warranty_policy.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          4,
+          3,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 41.7
+      },
+      "final": {
+        "answer": "Room coverage: up to 40 m2 (about 430 sq ft) with 4 air changes per hour. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 0,
+            "score": 0.7192,
+            "snippet": "PureZone P2 Air Purifier - User Manual Model PZ-P2 | Product manual | Version 2.4 | December 2026 Model PZ-P2. The PureZone P2 is a three-stage HEPA air purifier for bedrooms, living rooms and home offices. It combines a..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Room coverage: up to 40 m2 (about 430 sq ft) with 4 air changes per hour."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 46.2
+      },
+      "raw": {
+        "answer": "Room coverage: up to 40 m2 (about 430 sq ft) with 4 air changes per hour. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 46.2
+    },
+    {
+      "id": "Q15",
+      "question": "What is the filter life of the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf",
+        "faqs.pdf"
+      ],
+      "reference_answer": "Replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf",
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          4,
+          1,
+          4,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 47.6
+      },
+      "final": {
+        "answer": "Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 1,
+            "chunk_index": 1,
+            "score": 0.7258,
+            "snippet": "bullet Timer: 2, 4 or 8 hours, or continuous operation. bullet Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation. bullet Warranty: 2-year limit..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 52.1
+      },
+      "raw": {
+        "answer": "Filter life: replace the cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 hours of operation. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 52.1
+    },
+    {
+      "id": "Q16",
+      "question": "How do I turn on child lock on the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "Press and hold SPEED and TIMER together for 3 seconds to turn child lock on or off.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          3,
+          3,
+          4,
+          1
+        ],
+        "context_count": 4,
+        "latency_ms": 48.1
+      },
+      "final": {
+        "answer": "To turn child lock on or off, press and hold SPEED and TIMER together for 3 seconds. [2]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 2,
+            "source": "purezone_p2_user_manual.pdf",
+            "page": 3,
+            "chunk_index": 5,
+            "score": 0.5527,
+            "snippet": "the filter counter to 4,320 hours. Child lock To turn child lock on or off, press and hold SPEED and TIMER together for 3 seconds. The lock icon appears and the touch panel is disabled until the same button combination i..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 1,
+          "cited_units": 1,
+          "supported_units": 1,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 2,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "To turn child lock on or off, press and hold SPEED and TIMER together for 3 seconds."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 52.1
+      },
+      "raw": {
+        "answer": "To turn child lock on or off, press and hold SPEED and TIMER together for 3 seconds. [2]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 52.1
+    },
+    {
+      "id": "Q17",
+      "question": "How do I clean the PureZone P2?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf",
+        "faqs.pdf"
+      ],
+      "reference_answer": "Vacuum the pre-filter every 2 weeks with a brush attachment, wipe the exterior with a soft dry cloth and keep the rear intake at least 30 cm from the wall.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          4,
+          1,
+          4,
+          4,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 49.1
+      },
+      "final": {
+        "answer": "Vacuum the pre-filter every 2 weeks using a brush attachment, wipe the exterior with a soft dry cloth and keep the rear intake at least 30 cm from the wall. [1] Never wash the HEPA or carbon filter with water. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 4,
+            "chunk_index": 22,
+            "score": 0.8748,
+            "snippet": "Q: How do I clean the PureZone P2? Vacuum the pre-filter every 2 weeks using a brush attachment, wipe the exterior with a soft dry cloth and keep the rear intake at least 30 cm from the wall. Never wash the HEPA or carbo..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 2,
+          "cited_units": 2,
+          "supported_units": 2,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Vacuum the pre-filter every 2 weeks using a brush attachment, wipe the exterior with a soft dry cloth and keep the rear intake at least 30 cm from the wall."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Never wash the HEPA or carbon filter with water."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 52.1
+      },
+      "raw": {
+        "answer": "Vacuum the pre-filter every 2 weeks using a brush attachment, wipe the exterior with a soft dry cloth and keep the rear intake at least 30 cm from the wall. [1] Never wash the HEPA or carbon filter with water. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 52.1
+    },
+    {
+      "id": "Q18",
+      "question": "How often should I replace the PureZone P2 filter?",
+      "category": "product_manual",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "purezone_p2_user_manual.pdf"
+      ],
+      "reference_answer": "Replace the HF-P2 cartridge every 6 to 12 months, or when the FILTER indicator turns red after 4,320 operating hours.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf",
+          "warranty_policy.pdf",
+          "purezone_p2_user_manual.pdf",
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          4,
+          1,
+          1,
+          4,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 46.8
+      },
+      "final": {
+        "answer": "Replace the HF-P2 cartridge every 6 to 12 months. [1] The FILTER indicator turns red after 4,320 operating hours, which is about 6 months of continuous use or 12 months at 12 hours per day. [1] With pets or regular cooking, replacement may be needed closer to 6 months. [1] The HEPA and carbon layers cannot be washed. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 4,
+            "chunk_index": 21,
+            "score": 0.9424,
+            "snippet": "Q: How often should I replace the PureZone P2 filter? Replace the HF-P2 cartridge every 6 to 12 months. The FILTER indicator turns red after 4,320 operating hours, which is about 6 months of continuous use or 12 months a..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Replace the HF-P2 cartridge every 6 to 12 months."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "The FILTER indicator turns red after 4,320 operating hours, which is about 6 months of continuous use or 12 months at 12 hours per day."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "With pets or regular cooking, replacement may be needed closer to 6 months."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "The HEPA and carbon layers cannot be washed."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 52.8
+      },
+      "raw": {
+        "answer": "Replace the HF-P2 cartridge every 6 to 12 months. [1] The FILTER indicator turns red after 4,320 operating hours, which is about 6 months of continuous use or 12 months at 12 hours per day. [1] With pets or regular cooking, replacement may be needed closer to 6 months. [1] The HEPA and carbon layers cannot be washed. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 52.8
+    },
+    {
+      "id": "Q19",
+      "question": "What is the warranty on the PureZone P2?",
+      "category": "warranty",
+      "answerable": true,
+      "expected_sources": [
+        "purezone_p2_user_manual.pdf",
+        "faqs.pdf",
+        "warranty_policy.pdf"
+      ],
+      "reference_answer": "The PureZone P2 has a 2-year limited warranty and needs no registration; keep your proof of purchase.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 0.6667,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "warranty_policy.pdf",
+          "faqs.pdf",
+          "warranty_policy.pdf",
+          "warranty_policy.pdf"
+        ],
+        "pages": [
+          3,
+          1,
+          3,
+          1,
+          2
+        ],
+        "context_count": 5,
+        "latency_ms": 50.6
+      },
+      "final": {
+        "answer": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. [1] PureZone P2 has a 2-year limited warranty and needs only proof of purchase. [1] For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video. [1] We reply within 2 business days. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 3,
+            "chunk_index": 18,
+            "score": 0.7935,
+            "snippet": "Q: How do I claim warranty? AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. PureZone P2 has a 2-year limited warranty and needs only proof..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "PureZone P2 has a 2-year limited warranty and needs only proof of purchase."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "We reply within 2 business days."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 54.6
+      },
+      "raw": {
+        "answer": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. [1] PureZone P2 has a 2-year limited warranty and needs only proof of purchase. [1] For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video. [1] We reply within 2 business days. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 54.6
+    },
+    {
+      "id": "Q20",
+      "question": "What is the warranty on the AeroBrew Pro?",
+      "category": "warranty",
+      "answerable": true,
+      "expected_sources": [
+        "aerobrew_pro_user_manual.pdf",
+        "faqs.pdf",
+        "warranty_policy.pdf"
+      ],
+      "reference_answer": "The AeroBrew Pro has a 2-year limited warranty and must be activated within 30 days of delivery.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 0.6667,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "warranty_policy.pdf",
+          "warranty_policy.pdf",
+          "warranty_policy.pdf",
+          "warranty_policy.pdf"
+        ],
+        "pages": [
+          3,
+          1,
+          1,
+          2,
+          2
+        ],
+        "context_count": 5,
+        "latency_ms": 45.1
+      },
+      "final": {
+        "answer": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. [1] PureZone P2 has a 2-year limited warranty and needs only proof of purchase. [1] For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video. [1] We reply within 2 business days. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 3,
+            "chunk_index": 18,
+            "score": 0.8266,
+            "snippet": "Q: How do I claim warranty? AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. PureZone P2 has a 2-year limited warranty and needs only proof..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "PureZone P2 has a 2-year limited warranty and needs only proof of purchase."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "We reply within 2 business days."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.6
+      },
+      "raw": {
+        "answer": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. [1] PureZone P2 has a 2-year limited warranty and needs only proof of purchase. [1] For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video. [1] We reply within 2 business days. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.6
+    },
+    {
+      "id": "Q21",
+      "question": "How do I claim warranty?",
+      "category": "warranty",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "warranty_policy.pdf"
+      ],
+      "reference_answer": "Email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video; claims receive a response within 2 business days.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "warranty_policy.pdf",
+          "warranty_policy.pdf",
+          "warranty_policy.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          3,
+          2,
+          2,
+          2,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 45.0
+      },
+      "final": {
+        "answer": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. [1] PureZone P2 has a 2-year limited warranty and needs only proof of purchase. [1] For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video. [1] We reply within 2 business days. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 3,
+            "chunk_index": 18,
+            "score": 0.7483,
+            "snippet": "Q: How do I claim warranty? AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. PureZone P2 has a 2-year limited warranty and needs only proof..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "PureZone P2 has a 2-year limited warranty and needs only proof of purchase."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "We reply within 2 business days."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 49.6
+      },
+      "raw": {
+        "answer": "AeroBrew Pro comes with a 2-year limited warranty and must be activated within 30 days of delivery at havenhome.example/warranty. [1] PureZone P2 has a 2-year limited warranty and needs only proof of purchase. [1] For a claim, email warranty@havenhome.example with your order ID, serial number, a description of the fault and photos or a video. [1] We reply within 2 business days. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 49.6
+    },
+    {
+      "id": "Q22",
+      "question": "What is the return window?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "returns_and_refunds_policy.pdf"
+      ],
+      "reference_answer": "You can request a return within 30 calendar days of delivery.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf",
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          3,
+          1,
+          3,
+          2,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 47.5
+      },
+      "final": {
+        "answer": "You can request a return within 30 calendar days of delivery. [1] The item must be unused, in its original packaging with all accessories and manuals, and accompanied by proof of purchase. [1] Change-of-mind returns are subject to a INR 99 return shipping fee, which is deducted from the refund. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 3,
+            "chunk_index": 14,
+            "score": 0.7064,
+            "snippet": "Q: What is the return window? You can request a return within 30 calendar days of delivery. The item must be unused, in its original packaging with all accessories and manuals, and accompanied by proof of purchase. Chang..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 3,
+          "cited_units": 3,
+          "supported_units": 3,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "You can request a return within 30 calendar days of delivery."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "The item must be unused, in its original packaging with all accessories and manuals, and accompanied by proof of purchase."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Change-of-mind returns are subject to a INR 99 return shipping fee, which is deducted from the refund."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.5
+      },
+      "raw": {
+        "answer": "You can request a return within 30 calendar days of delivery. [1] The item must be unused, in its original packaging with all accessories and manuals, and accompanied by proof of purchase. [1] Change-of-mind returns are subject to a INR 99 return shipping fee, which is deducted from the refund. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.5
+    },
+    {
+      "id": "Q23",
+      "question": "How long do refunds take?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "returns_and_refunds_policy.pdf"
+      ],
+      "reference_answer": "Prepaid orders are refunded in 5-7 business days and cash on delivery orders in 7-10 business days after approval.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf",
+          "returns_and_refunds_policy.pdf",
+          "returns_and_refunds_policy.pdf"
+        ],
+        "pages": [
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        "context_count": 5,
+        "latency_ms": 49.1
+      },
+      "final": {
+        "answer": "Once your return is picked up, it is inspected within 2 business days of reaching our warehouse. [1] Refunds are initiated within 2 business days after approval. [1] Prepaid orders are refunded to the original payment method in 5-7 business days. [1] Cash on delivery orders are refunded by bank transfer in 7-10 business days. [1] Original express shipping fees and the COD fee are non-refundable unless the error was ours. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 3,
+            "chunk_index": 17,
+            "score": 0.877,
+            "snippet": "Q: How long do refunds take? Once your return is picked up, it is inspected within 2 business days of reaching our warehouse. Refunds are initiated within 2 business days after approval. Prepaid orders are refunded to th..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 5,
+          "cited_units": 5,
+          "supported_units": 5,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Once your return is picked up, it is inspected within 2 business days of reaching our warehouse."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Refunds are initiated within 2 business days after approval."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Prepaid orders are refunded to the original payment method in 5-7 business days."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Cash on delivery orders are refunded by bank transfer in 7-10 business days."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Original express shipping fees and the COD fee are non-refundable unless the error was ours."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 54.1
+      },
+      "raw": {
+        "answer": "Once your return is picked up, it is inspected within 2 business days of reaching our warehouse. [1] Refunds are initiated within 2 business days after approval. [1] Prepaid orders are refunded to the original payment method in 5-7 business days. [1] Cash on delivery orders are refunded by bank transfer in 7-10 business days. [1] Original express shipping fees and the COD fee are non-refundable unless the error was ours. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 54.1
+    },
+    {
+      "id": "Q24",
+      "question": "Which payment methods do you accept?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf"
+      ],
+      "reference_answer": "Haven Home accepts UPI, credit cards, debit cards and net banking, plus cash on delivery for orders up to INR 15,000.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          2,
+          3,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 41.1
+      },
+      "final": {
+        "answer": "Haven Home accepts UPI, credit cards, debit cards and net banking. [1] Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee. [1] EMI is available on orders of INR 5,000 or more through selected banks. [1] We do not accept cryptocurrency, cheques or bank transfers. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 1,
+            "chunk_index": 2,
+            "score": 0.7882,
+            "snippet": "Q: Which payment methods do you accept? Haven Home accepts UPI, credit cards, debit cards and net banking. Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee. EMI is available on ..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Haven Home accepts UPI, credit cards, debit cards and net banking."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "EMI is available on orders of INR 5,000 or more through selected banks."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "We do not accept cryptocurrency, cheques or bank transfers."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 45.1
+      },
+      "raw": {
+        "answer": "Haven Home accepts UPI, credit cards, debit cards and net banking. [1] Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee. [1] EMI is available on orders of INR 5,000 or more through selected banks. [1] We do not accept cryptocurrency, cheques or bank transfers. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 45.1
+    },
+    {
+      "id": "Q25",
+      "question": "Can I pay for my order with cryptocurrency?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf"
+      ],
+      "reference_answer": "No. Haven Home does not accept cryptocurrency, cheques or bank transfers.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 45.1
+      },
+      "final": {
+        "answer": "Haven Home accepts UPI, credit cards, debit cards and net banking. [1] Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee. [1] EMI is available on orders of INR 5,000 or more through selected banks. [1] We do not accept cryptocurrency, cheques or bank transfers. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 1,
+            "chunk_index": 2,
+            "score": 0.5918,
+            "snippet": "Q: Which payment methods do you accept? Haven Home accepts UPI, credit cards, debit cards and net banking. Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee. EMI is available on ..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Haven Home accepts UPI, credit cards, debit cards and net banking."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "EMI is available on orders of INR 5,000 or more through selected banks."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "We do not accept cryptocurrency, cheques or bank transfers."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 47.1
+      },
+      "raw": {
+        "answer": "Haven Home accepts UPI, credit cards, debit cards and net banking. [1] Cash on delivery is available for orders up to INR 15,000 and carries a INR 40 handling fee. [1] EMI is available on orders of INR 5,000 or more through selected banks. [1] We do not accept cryptocurrency, cheques or bank transfers. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 47.1
+    },
+    {
+      "id": "Q26",
+      "question": "How much does express shipping cost?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "shipping_policy.pdf",
+        "faqs.pdf"
+      ],
+      "reference_answer": "Express shipping costs INR 149 per order.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          2,
+          1,
+          1,
+          2,
+          3
+        ],
+        "context_count": 5,
+        "latency_ms": 44.1
+      },
+      "final": {
+        "answer": "Standard shipping is free on orders of INR 999 or more. [1] Orders below INR 999 have a flat standard shipping fee of INR 79. [1] Express shipping costs INR 149. [1] Cash on delivery adds a INR 40 handling fee. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 2,
+            "chunk_index": 9,
+            "score": 0.8364,
+            "snippet": "Q: How much does shipping cost? Standard shipping is free on orders of INR 999 or more. Orders below INR 999 have a flat standard shipping fee of INR 79. Express shipping costs INR 149. Cash on delivery adds a INR 40 han..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Standard shipping is free on orders of INR 999 or more."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Orders below INR 999 have a flat standard shipping fee of INR 79."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Express shipping costs INR 149."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Cash on delivery adds a INR 40 handling fee."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 47.6
+      },
+      "raw": {
+        "answer": "Standard shipping is free on orders of INR 999 or more. [1] Orders below INR 999 have a flat standard shipping fee of INR 79. [1] Express shipping costs INR 149. [1] Cash on delivery adds a INR 40 handling fee. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 47.6
+    },
+    {
+      "id": "Q27",
+      "question": "How much does cash on delivery cost?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "shipping_policy.pdf",
+        "faqs.pdf"
+      ],
+      "reference_answer": "Cash on delivery carries a INR 40 handling fee.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "shipping_policy.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          2,
+          1,
+          1,
+          3
+        ],
+        "context_count": 5,
+        "latency_ms": 46.6
+      },
+      "final": {
+        "answer": "Standard shipping is free on orders of INR 999 or more. [2] Orders below INR 999 have a flat standard shipping fee of INR 79. [2] Express shipping costs INR 149. [2] Cash on delivery adds a INR 40 handling fee. [2]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 2,
+            "source": "faqs.pdf",
+            "page": 2,
+            "chunk_index": 9,
+            "score": 0.7479,
+            "snippet": "Q: How much does shipping cost? Standard shipping is free on orders of INR 999 or more. Orders below INR 999 have a flat standard shipping fee of INR 79. Express shipping costs INR 149. Cash on delivery adds a INR 40 han..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 2,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Standard shipping is free on orders of INR 999 or more."
+            },
+            {
+              "citation": 2,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Orders below INR 999 have a flat standard shipping fee of INR 79."
+            },
+            {
+              "citation": 2,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Express shipping costs INR 149."
+            },
+            {
+              "citation": 2,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Cash on delivery adds a INR 40 handling fee."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 49.1
+      },
+      "raw": {
+        "answer": "Standard shipping is free on orders of INR 999 or more. [2] Orders below INR 999 have a flat standard shipping fee of INR 79. [2] Express shipping costs INR 149. [2] Cash on delivery adds a INR 40 handling fee. [2]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 49.1
+    },
+    {
+      "id": "Q28",
+      "question": "Do you ship internationally?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "shipping_policy.pdf",
+        "faqs.pdf"
+      ],
+      "reference_answer": "No. Haven Home ships across India and does not offer international shipping.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "shipping_policy.pdf",
+          "faqs.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf"
+        ],
+        "pages": [
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 44.7
+      },
+      "final": {
+        "answer": "Haven Home ships to addresses across India. [1] We do not currently offer international shipping. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 2,
+            "chunk_index": 6,
+            "score": 0.7188,
+            "snippet": "Q: Where does Haven Home ship? Haven Home ships to addresses across India. We do not currently offer international shipping."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 2,
+          "cited_units": 2,
+          "supported_units": 2,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Haven Home ships to addresses across India."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "We do not currently offer international shipping."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 48.2
+      },
+      "raw": {
+        "answer": "Haven Home ships to addresses across India. [1] We do not currently offer international shipping. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 48.2
+    },
+    {
+      "id": "Q29",
+      "question": "Can I cancel my order for free?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "returns_and_refunds_policy.pdf"
+      ],
+      "reference_answer": "You can cancel free of charge within 2 hours of placing the order, provided it has not been dispatched.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf",
+          "shipping_policy.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 48.7
+      },
+      "final": {
+        "answer": "You can cancel free of charge within 2 hours of placing the order, provided it has not been dispatched. [1] You can change the delivery address or item only before dispatch by contacting support. [1] Once an order is dispatched, it cannot be cancelled or edited; you may refuse delivery or return it under the Returns and Refunds Policy. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 1,
+            "chunk_index": 1,
+            "score": 0.8498,
+            "snippet": "Q: Can I cancel or change my order? You can cancel free of charge within 2 hours of placing the order, provided it has not been dispatched. You can change the delivery address or item only before dispatch by contacting s..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 3,
+          "cited_units": 3,
+          "supported_units": 3,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "You can cancel free of charge within 2 hours of placing the order, provided it has not been dispatched."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "You can change the delivery address or item only before dispatch by contacting support."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Once an order is dispatched, it cannot be cancelled or edited; you may refuse delivery or return it under the Returns and Refunds Policy."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 52.2
+      },
+      "raw": {
+        "answer": "You can cancel free of charge within 2 hours of placing the order, provided it has not been dispatched. [1] You can change the delivery address or item only before dispatch by contacting support. [1] Once an order is dispatched, it cannot be cancelled or edited; you may refuse delivery or return it under the Returns and Refunds Policy. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 52.2
+    },
+    {
+      "id": "Q30",
+      "question": "How do I track my order?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "shipping_policy.pdf"
+      ],
+      "reference_answer": "A tracking link is sent by SMS and email within 24 hours of dispatch.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "faqs.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 47.6
+      },
+      "final": {
+        "answer": "A tracking link is sent by SMS and email within 24 hours of dispatch. [1] You can also see the tracking link under Orders in your Haven Home account, if you created one. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 2,
+            "chunk_index": 10,
+            "score": 0.8687,
+            "snippet": "Q: How do I track my order? A tracking link is sent by SMS and email within 24 hours of dispatch. You can also see the tracking link under Orders in your Haven Home account, if you created one."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 2,
+          "cited_units": 2,
+          "supported_units": 2,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "A tracking link is sent by SMS and email within 24 hours of dispatch."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "You can also see the tracking link under Orders in your Haven Home account, if you created one."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.6
+      },
+      "raw": {
+        "answer": "A tracking link is sent by SMS and email within 24 hours of dispatch. [1] You can also see the tracking link under Orders in your Haven Home account, if you created one. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.6
+    },
+    {
+      "id": "Q31",
+      "question": "Is there a warranty on spare parts and filters?",
+      "category": "warranty",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "warranty_policy.pdf"
+      ],
+      "reference_answer": "Genuine consumables and accessories carry a 6-month warranty against manufacturing defects.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 0.5,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "faqs.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "returns_and_refunds_policy.pdf",
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          3,
+          4,
+          1,
+          1,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 43.6
+      },
+      "final": {
+        "answer": "Genuine consumables and accessories such as the AB-CAR-15 carafe, mesh filter and HF-P2 filter cartridge carry a 6-month warranty against manufacturing defects. [1] Normal filter consumption and accidental breakage are not covered. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 3,
+            "chunk_index": 20,
+            "score": 0.8912,
+            "snippet": "Q: Is there a warranty on spare parts and filters? Genuine consumables and accessories such as the AB-CAR-15 carafe, mesh filter and HF-P2 filter cartridge carry a 6-month warranty against manufacturing defects. Normal f..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 2,
+          "cited_units": 2,
+          "supported_units": 2,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Genuine consumables and accessories such as the AB-CAR-15 carafe, mesh filter and HF-P2 filter cartridge carry a 6-month warranty against manufacturing defects."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Normal filter consumption and accidental breakage are not covered."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 47.1
+      },
+      "raw": {
+        "answer": "Genuine consumables and accessories such as the AB-CAR-15 carafe, mesh filter and HF-P2 filter cartridge carry a 6-month warranty against manufacturing defects. [1] Normal filter consumption and accidental breakage are not covered. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 47.1
+    },
+    {
+      "id": "Q32",
+      "question": "How many delivery attempts does the courier make?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "shipping_policy.pdf"
+      ],
+      "reference_answer": "The courier makes up to 3 delivery attempts on consecutive business days.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "context_count": 5,
+        "latency_ms": 47.1
+      },
+      "final": {
+        "answer": "The courier makes 3 delivery attempts on consecutive business days. [1] If all three fail, the parcel is returned to our warehouse. [1] To reship it, a new order must be placed; any refund for the returned parcel is processed after deducting original shipping and COD fees. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 2,
+            "chunk_index": 13,
+            "score": 0.7809,
+            "snippet": "Q: What happens if I miss a delivery? The courier makes 3 delivery attempts on consecutive business days. If all three fail, the parcel is returned to our warehouse. To reship it, a new order must be placed; any refund f..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 3,
+          "cited_units": 3,
+          "supported_units": 3,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "The courier makes 3 delivery attempts on consecutive business days."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "If all three fail, the parcel is returned to our warehouse."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "To reship it, a new order must be placed; any refund for the returned parcel is processed after deducting original shipping and COD fees."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.7
+      },
+      "raw": {
+        "answer": "The courier makes 3 delivery attempts on consecutive business days. [1] If all three fail, the parcel is returned to our warehouse. [1] To reship it, a new order must be placed; any refund for the returned parcel is processed after deducting original shipping and COD fees. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.7
+    },
+    {
+      "id": "Q33",
+      "question": "Which items cannot be returned?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "returns_and_refunds_policy.pdf"
+      ],
+      "reference_answer": "Opened or used filters, gift cards, clearance or final-sale items, custom orders and products damaged by misuse or unauthorised repair cannot be returned.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf",
+          "returns_and_refunds_policy.pdf",
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf"
+        ],
+        "pages": [
+          3,
+          1,
+          1,
+          1,
+          2
+        ],
+        "context_count": 5,
+        "latency_ms": 47.1
+      },
+      "final": {
+        "answer": "Opened or used PureZone HEPA and carbon filters, gift cards, clearance or final-sale items, custom orders, and products damaged by misuse or unauthorised repair cannot be returned. [1] Defective filters are covered by warranty. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 3,
+            "chunk_index": 15,
+            "score": 0.7773,
+            "snippet": "Q: Which items cannot be returned? Opened or used PureZone HEPA and carbon filters, gift cards, clearance or final-sale items, custom orders, and products damaged by misuse or unauthorised repair cannot be returned. Defe..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 2,
+          "cited_units": 2,
+          "supported_units": 2,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Opened or used PureZone HEPA and carbon filters, gift cards, clearance or final-sale items, custom orders, and products damaged by misuse or unauthorised repair cannot be returned."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Defective filters are covered by warranty."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.1
+      },
+      "raw": {
+        "answer": "Opened or used PureZone HEPA and carbon filters, gift cards, clearance or final-sale items, custom orders, and products damaged by misuse or unauthorised repair cannot be returned. [1] Defective filters are covered by warranty. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.1
+    },
+    {
+      "id": "Q34",
+      "question": "How do I contact Haven Home Support?",
+      "category": "policy",
+      "answerable": true,
+      "expected_sources": [
+        "faqs.pdf",
+        "aerobrew_pro_user_manual.pdf",
+        "purezone_p2_user_manual.pdf",
+        "returns_and_refunds_policy.pdf",
+        "warranty_policy.pdf"
+      ],
+      "reference_answer": "Email support@havenhome.example or call 1800-555-0142, Monday to Saturday, 9:00 AM to 7:00 PM IST.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": true,
+        "mrr": 1.0,
+        "recall": 0.6,
+        "rank": 1,
+        "sources": [
+          "faqs.pdf",
+          "returns_and_refunds_policy.pdf",
+          "warranty_policy.pdf",
+          "returns_and_refunds_policy.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          4,
+          2,
+          2,
+          2,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 47.1
+      },
+      "final": {
+        "answer": "Email support@havenhome.example or call 1800-555-0142. [1] Support is available Monday to Saturday, 9:00 AM to 7:00 PM IST, and is closed on Sundays and public holidays. [1] Most emails receive a first response within 1 business day. [1] Warranty claims receive a response within 2 business days. [1]",
+        "refused": false,
+        "citations": [
+          {
+            "index": 1,
+            "source": "faqs.pdf",
+            "page": 4,
+            "chunk_index": 27,
+            "score": 0.8819,
+            "snippet": "Q: How do I contact Haven Home Support? Email support@havenhome.example or call 1800-555-0142. Support is available Monday to Saturday, 9:00 AM to 7:00 PM IST, and is closed on Sundays and public holidays. Most emails re..."
+          }
+        ],
+        "fallback_used": false,
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "keyword_recall": 1.0,
+        "full_correct": true,
+        "grounding": {
+          "units": 4,
+          "cited_units": 4,
+          "supported_units": 4,
+          "citation_coverage": 1.0,
+          "faithfulness": 1.0,
+          "details": [
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Email support@havenhome.example or call 1800-555-0142."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Support is available Monday to Saturday, 9:00 AM to 7:00 PM IST, and is closed on Sundays and public holidays."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Most emails receive a first response within 1 business day."
+            },
+            {
+              "citation": 1,
+              "valid": true,
+              "support": 1.0,
+              "numbers_supported": true,
+              "text": "Warranty claims receive a response within 2 business days."
+            }
+          ]
+        },
+        "hallucinated": false,
+        "latency_ms": 51.1
+      },
+      "raw": {
+        "answer": "Email support@havenhome.example or call 1800-555-0142. [1] Support is available Monday to Saturday, 9:00 AM to 7:00 PM IST, and is closed on Sundays and public holidays. [1] Most emails receive a first response within 1 business day. [1] Warranty claims receive a response within 2 business days. [1]",
+        "refused": false,
+        "valid_citation": true,
+        "supported": true,
+        "problems": [],
+        "keywords": {
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "recall": 1.0,
+          "full": true
+        },
+        "full_correct": true,
+        "hallucinated": false
+      },
+      "latency_ms": 51.1
+    },
+    {
+      "id": "Q35",
+      "question": "Does the AeroBrew Pro have a self-cleaning cycle?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "faqs.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "context_count": 5,
+        "latency_ms": 47.1
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 49.1
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 49.1
+    },
+    {
+      "id": "Q36",
+      "question": "What is the price of the AeroBrew Pro?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "warranty_policy.pdf",
+          "warranty_policy.pdf",
+          "faqs.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          4,
+          1,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 47.7
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 51.7
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 51.7
+    },
+    {
+      "id": "Q37",
+      "question": "Do you ship to Canada?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents (they only state that Haven Home does not ship internationally). The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "faqs.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "context_count": 5,
+        "latency_ms": 42.1
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 43.1
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 43.1
+    },
+    {
+      "id": "Q38",
+      "question": "Does the PureZone P2 emit ozone?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "purezone_p2_user_manual.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          1,
+          4,
+          4,
+          1
+        ],
+        "context_count": 4,
+        "latency_ms": 43.6
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 46.1
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 46.1
+    },
+    {
+      "id": "Q39",
+      "question": "Can I connect the PureZone P2 to Wi-Fi?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "faqs.pdf"
+        ],
+        "pages": [
+          4
+        ],
+        "context_count": 1,
+        "latency_ms": 41.0
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 41.0
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 41.0
+    },
+    {
+      "id": "Q40",
+      "question": "Do you offer a subscription for coffee beans?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          2,
+          1,
+          1,
+          5,
+          3
+        ],
+        "context_count": 5,
+        "latency_ms": 45.7
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 48.7
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 48.7
+    },
+    {
+      "id": "Q41",
+      "question": "What is the maximum altitude for operating the PureZone P2?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "faqs.pdf",
+          "purezone_p2_user_manual.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          4,
+          1,
+          4
+        ],
+        "context_count": 3,
+        "latency_ms": 46.2
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 48.2
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 48.2
+    },
+    {
+      "id": "Q42",
+      "question": "Which courier company does Haven Home use?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "shipping_policy.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "context_count": 5,
+        "latency_ms": 46.0
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 49.6
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 49.6
+    },
+    {
+      "id": "Q43",
+      "question": "Can I pay with PayPal?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf",
+          "faqs.pdf"
+        ],
+        "pages": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "context_count": 5,
+        "latency_ms": 44.1
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 45.1
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 45.1
+    },
+    {
+      "id": "Q44",
+      "question": "Does the AeroBrew Pro come with a milk frother?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "faqs.pdf",
+          "faqs.pdf",
+          "aerobrew_pro_user_manual.pdf"
+        ],
+        "pages": [
+          4,
+          3,
+          1
+        ],
+        "context_count": 3,
+        "latency_ms": 44.1
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 45.1
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 45.1
+    },
+    {
+      "id": "Q45",
+      "question": "Is there a student discount on the PureZone P2?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "Not covered by the Haven Home documents. The assistant should refuse.",
+      "prompt_version": "v2",
+      "retrieval": {
+        "hit": null,
+        "mrr": null,
+        "recall": null,
+        "rank": null,
+        "sources": [
+          "purezone_p2_user_manual.pdf"
+        ],
+        "pages": [
+          4
+        ],
+        "context_count": 1,
+        "latency_ms": 45.6
+      },
+      "final": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "citations": [],
+        "fallback_used": false,
+        "keywords": null,
+        "keyword_recall": null,
+        "full_correct": false,
+        "grounding": null,
+        "hallucinated": false,
+        "latency_ms": 45.6
+      },
+      "raw": {
+        "answer": "I don't have enough information in the available Haven Home documents to answer that.",
+        "refused": true,
+        "valid_citation": false,
+        "supported": false,
+        "problems": [],
+        "keywords": null,
+        "full_correct": false,
+        "hallucinated": false
+      },
+      "latency_ms": 45.6
+    }
+  ]
+}
