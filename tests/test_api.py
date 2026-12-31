@@ -13,8 +13,8 @@ SEED_FILES = {
 def test_root_and_health(api):
     root = api.get("/")
     assert root.status_code == 200
-    assert root.json()["name"] == "ResolveAI"
-    assert root.json()["docs"] == "/docs"
+    assert "ResolveAI" in root.text
+    assert "text/html" in root.headers.get("content-type", "")
 
     health = api.get("/health")
     assert health.status_code == 200

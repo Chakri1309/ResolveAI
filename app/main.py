@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.agent import AgentService
 from app.config import Settings, get_settings
@@ -84,17 +86,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.state.settings = resolved_settings
+    ui_dir = Path(__file__).resolve().parent.parent / "ui"
+    if ui_dir.exists():
+        app.mount("/ui", StaticFiles(directory=str(ui_dir)), name="ui")
 
     def services() -> tuple[RAGService, AgentService]:
         return app.state.rag, app.state.agent
 
     @app.get("/")
     def root():
+        index_path = ui_dir / "index.html"
+        if index_path.exists():
+            return FileResponse(index_path)
         return {
             "name": "ResolveAI",
             "docs": "/docs",
             "health": "/health",
-            "demo": "Run `streamlit run ui/streamlit_app.py` for the chat interface.",
         }
 
     @app.get("/health")
@@ -225,6 +232,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if row is None:
             raise HTTPException(status_code=404, detail="Ticket not found")
         return normalize_ticket(row)
+
+    @app.get("/api/evaluations/latest")
+    def latest_evaluation():
+        path = Path(__file__).resolve().parent.parent / "data" / "eval" / "results" / "comparison.json"
+        if not path.exists():
+            raise HTTPException(status_code=404, detail="No evaluation results found")
+        return json.loads(path.read_text(encoding="utf-8"))
 
     return app
 

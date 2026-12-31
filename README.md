@@ -2,6 +2,8 @@
 
 ResolveAI is a portfolio-grade RAG customer support agent built for **Haven Home**, a fictional home-appliance store. It answers product and policy questions from uploaded PDF documents with source citations, refuses when the documents do not support an answer, looks up mock orders through REST tools, and drafts support tickets that only become real tickets after explicit human approval.
 
+The app ships with a lightweight built-in web UI served by FastAPI.
+
 ![ResolveAI chat](docs/screenshots/chat.png)
 
 ## What it demonstrates
@@ -27,7 +29,7 @@ ResolveAI is a portfolio-grade RAG customer support agent built for **Haven Home
 
 ```mermaid
 flowchart LR
-    U[User] --> UI[Streamlit UI]
+    U[User] --> UI[Web UI]
     UI --> API[FastAPI]
     API --> AGENT[Agent]
     AGENT --> RAG[RAG Service]
@@ -90,16 +92,14 @@ macOS/Linux:
 ./scripts/start.sh
 ```
 
-Or run services manually:
+Or run manually:
 
 ```bash
 uvicorn app.main:app --reload --port 8000
-streamlit run ui/streamlit_app.py
 ```
 
-- API: http://127.0.0.1:8000
+- App/UI: http://127.0.0.1:8000
 - API docs: http://127.0.0.1:8000/docs
-- UI: http://127.0.0.1:8501
 
 ### Docker
 
@@ -196,7 +196,7 @@ Reports are written to `data/eval/results/` and [docs/EVALUATION.md](docs/EVALUA
 
 ```text
 app/            FastAPI app, RAG, agent, DB, evaluation, prompts
-ui/             Streamlit interface
+ui/             Built-in web UI (served by FastAPI)
 data/documents/ Haven Home sample PDFs
 data/eval/      45-question evaluation dataset and saved results
 scripts/        doc generation, evaluation runner, start scripts

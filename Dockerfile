@@ -25,9 +25,8 @@ COPY docs ./docs
 
 ENV CHROMA_DIR=/state/chroma \
     SQLITE_PATH=/state/resolveai.db \
-    API_BASE_URL=http://api:8000 \
     HF_HOME=/state/hf
 
-EXPOSE 8000 8501
+EXPOSE 8000
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

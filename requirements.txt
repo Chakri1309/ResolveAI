@@ -14,7 +14,6 @@ chromadb==1.5.9
 sentence-transformers==5.7.0
 transformers==5.27.1
 torch==2.16.0
-streamlit==1.69.0
 pypdf==6.17.0
 reportlab==4.5.1
 pytest==9.2.0

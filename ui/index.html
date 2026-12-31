@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResolveAI</title>
+  <style>
+    :root { --bg:#f6f7fb; --card:#ffffff; --ink:#18212b; --muted:#5f6b76; --line:#dbe3ea; --accent:#0f766e; --accent2:#e8f6f3; --danger:#b42318; --warn:#b54708; --ok:#067647; --shadow:0 8px 24px rgba(24,33,43,.06); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Georgia, "Times New Roman", serif; color:var(--ink); background:linear-gradient(180deg,#eef6f5 0,#f6f7fb 180px); }
+    .wrap { max-width:1280px; margin:0 auto; padding:24px; }
+    .hero { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:20px; }
+    h1 { margin:0; font-size:40px; letter-spacing:-.02em; }
+    .sub { margin:6px 0 0; color:var(--muted); font-family:system-ui, sans-serif; font-size:15px; }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; background:var(--accent2); color:var(--accent); font:12px/1.2 system-ui,sans-serif; font-weight:600; }
+    .tabs { display:flex; gap:8px; margin:18px 0; flex-wrap:wrap; }
+    .tab { border:1px solid var(--line); background:#fff; color:var(--ink); padding:10px 14px; border-radius:10px; cursor:pointer; font:14px system-ui,sans-serif; }
+    .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:1.7fr 1fr; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; }
+    .card h2 { margin:0 0 12px; font-size:22px; }
+    .card h3 { margin:0 0 10px; font-size:16px; font-family:system-ui,sans-serif; }
+    label { display:block; font:13px system-ui,sans-serif; color:var(--muted); margin-bottom:6px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #cfd8e1; border-radius:10px; font:14px system-ui,sans-serif; background:#fff; color:var(--ink); }
+    textarea { min-height:110px; resize:vertical; }
+    .row { display:flex; gap:10px; align-items:end; }
+    .row > * { flex:1; }
+    button { padding:10px 14px; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:#fff; font:14px system-ui,sans-serif; cursor:pointer; }
+    button.secondary { background:#fff; color:var(--ink); border-color:var(--line); }
+    button.danger { background:#fff; color:var(--danger); border-color:#f2c7c3; }
+    button:disabled { opacity:.6; cursor:wait; }
+    .stack { display:flex; flex-direction:column; gap:12px; }
+    .chatlog { display:flex; flex-direction:column; gap:12px; min-height:320px; max-height:620px; overflow:auto; padding-right:4px; }
+    .msg { padding:14px; border-radius:14px; border:1px solid var(--line); }
+    .msg.user { background:#f8fafc; }
+    .msg.assistant { background:#fbfffe; border-color:#cfe7e2; }
+    .meta { font:12px system-ui,sans-serif; color:var(--muted); margin-bottom:8px; }
+    .answer { white-space:pre-wrap; font:15px/1.55 Georgia,serif; }
+    .sources { margin-top:10px; }
+    .source { font:12px/1.5 system-ui,sans-serif; color:var(--muted); padding:8px 10px; background:#f7f9fb; border-radius:8px; margin-top:6px; }
+    .tool { font:12px/1.5 ui-monospace, SFMono-Regular, monospace; background:#f7f9fb; border-radius:8px; padding:8px 10px; margin-top:6px; overflow:auto; }
+    .muted { color:var(--muted); font:13px system-ui,sans-serif; }
+    .status { font:12px system-ui,sans-serif; padding:4px 8px; border-radius:999px; display:inline-block; }
+    .status.pending { background:#fff7ed; color:var(--warn); }
+    .status.approved { background:#ecfdf3; color:var(--ok); }
+    .status.rejected { background:#fef3f2; color:var(--danger); }
+    table { width:100%; border-collapse:collapse; font:13px/1.45 system-ui,sans-serif; }
+    th, td { padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { color:var(--muted); font-weight:600; }
+    .hidden { display:none; }
+    .notice { padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid var(--line); font:13px system-ui,sans-serif; color:var(--muted); }
+    .error { color:var(--danger); font:13px system-ui,sans-serif; }
+    .ok { color:var(--ok); font:13px system-ui,sans-serif; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width: 980px) { .grid, .split { grid-template-columns:1fr; } .hero { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>ResolveAI</h1>
+        <p class="sub">RAG customer support agent for Haven Home. Cited answers, REST tool lookups, and human-approved ticket drafts.</p>
+      </div>
+      <div class="pill" id="healthPill">Checking API...</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="chat">Chat</button>
+      <button class="tab" data-tab="documents">Documents</button>
+      <button class="tab" data-tab="tickets">Tickets</button>
+      <button class="tab" data-tab="evaluation">Evaluation</button>
+    </div>
+
+    <div id="tab-chat">
+      <div class="grid">
+        <div class="card">
+          <h2>Chat</h2>
+          <div class="chatlog" id="chatlog">
+            <div class="notice">Ask a product/policy question, or try an order question like <code>What is the status of order ORD-1002?</code>. Ticket drafts require human approval before a real ticket is created.</div>
+          </div>
+          <div style="margin-top:14px" class="stack">
+            <div>
+              <label for="question">Question</label>
+              <textarea id="question" placeholder="Ask about a product, policy, or order..."></textarea>
+            </div>
+            <div class="row">
+              <div>
+                <label for="promptVersion">Prompt version</label>
+                <select id="promptVersion"><option value="v2" selected>v2</option><option value="v1">v1</option></select>
+              </div>
+              <div>
+                <label for="useAgent">Mode</label>
+                <select id="useAgent"><option value="true" selected>Agent (tools enabled)</option><option value="false">RAG only</option></select>
+              </div>
+              <div style="flex:0 0 140px">
+                <label>&nbsp;</label>
+                <button id="sendBtn" onclick="sendQuestion()">Send</button>
+              </div>
+            </div>
+            <div id="chatError" class="error"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Try these</h2>
+          <div class="stack">
+            <button class="secondary" onclick="setQuestion('What is the water tank capacity of the AeroBrew Pro?')">AeroBrew capacity</button>
+            <button class="secondary" onclick="setQuestion('How often should I descale the AeroBrew Pro?')">Descaling guidance</button>
+            <button class="secondary" onclick="setQuestion('What is the return window for the AeroBrew Pro?')">Return window</button>
+            <button class="secondary" onclick="setQuestion('Does the PureZone P2 emit ozone?')">Unsupported question (should refuse)</button>
+            <button class="secondary" onclick="setQuestion('What is the status of order ORD-1002?')">Order lookup tool</button>
+            <button class="secondary" onclick="setQuestion('Order ORD-1001 arrived damaged. Look up the order and draft a support ticket for manager review.')">Lookup + draft ticket</button>
+          </div>
+          <div style="margin-top:18px" class="notice">
+            <strong>Safety model:</strong> the agent can create a <em>draft</em> ticket via REST. Only a human can approve or reject drafts in the Tickets tab. Approval creates the real ticket.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-documents" class="hidden">
+      <div class="split">
+        <div class="card">
+          <h2>Upload document</h2>
+          <div class="stack">
+            <div><label for="docTitle">Title (optional)</label><input id="docTitle" placeholder="e.g. Warranty Policy"></div>
+            <div><label for="docFile">PDF, TXT, or MD</label><input id="docFile" type="file" accept=".pdf,.txt,.md,.markdown"></div>
+            <div><button id="uploadBtn" onclick="uploadDocument()">Upload and index</button></div>
+            <div id="uploadMsg" class="muted"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Indexed documents</h2>
+          <div id="docsTable" class="muted">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-tickets" class="hidden">
+      <div class="split">
+        <div class="card">
+          <h2>Pending drafts</h2>
+          <div class="row" style="margin-bottom:12px">
+            <div><label for="reviewer">Reviewer name</label><input id="reviewer" value="support.lead"></div>
+            <div style="flex:0 0 120px"><label>&nbsp;</label><button class="secondary" onclick="loadTickets()">Refresh</button></div>
+          </div>
+          <div id="draftsTable" class="muted">Loading...</div>
+        </div>
+        <div class="card">
+          <h2>Approved tickets</h2>
+          <div id="ticketsTable" class="muted">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-evaluation" class="hidden">
+      <div class="card">
+        <h2>Evaluation</h2>
+        <div id="evalMeta" class="muted">Loading...</div>
+        <div id="evalTable" style="margin-top:14px"></div>
+        <div id="evalNotes" style="margin-top:14px" class="notice"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const state = { docs: [], drafts: [], tickets: [], chat: [] };
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function setQuestion(text) {
+  document.getElementById('question').value = text;
+  document.querySelector('[data-tab="chat"]').click();
+  document.getElementById('question').focus();
+}
+
+async function api(path, options={}) {
+  const res = await fetch(path, { headers: { 'Accept': 'application/json', ...(options.body instanceof FormData ? {} : {'Content-Type': 'application/json'}) }, ...options });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!res.ok) {
+    const detail = data && data.detail ? data.detail : (typeof data === 'string' ? data : res.statusText);
+    throw new Error(detail || 'Request failed');
+  }
+  return data;
+}
+
+function renderChat() {
+  const log = document.getElementById('chatlog');
+  if (!state.chat.length) return;
+  log.innerHTML = state.chat.map(m => {
+    if (m.role === 'user') {
+      return `<div class="msg user"><div class="meta">You</div><div class="answer">${esc(m.text)}</div></div>`;
+    }
+    const cites = (m.citations || []).map(c => `<div class="source"><strong>[${c.index}] ${esc(c.source)}</strong> p.${esc(c.page)} · chunk ${esc(c.chunk_index)}${c.score != null ? ` · score ${Number(c.score).toFixed(3)}` : ''}<br>${esc(c.text)}</div>`).join('');
+    const tools = (m.tool_calls || []).map(t => `<div class="tool"><strong>${esc(t.name)}</strong> ${esc(JSON.stringify(t.arguments))}<br>${esc(JSON.stringify(t.result))}</div>`).join('');
+    const badge = m.refused ? '<span class="status rejected">Refused</span>' : '<span class="status approved">Answered</span>';
+    return `<div class="msg assistant"><div class="meta">${badge} · ${esc(m.mode || 'answer')} · prompt ${esc(m.prompt_version || '')} · ${esc(m.provider || '')}${m.latency_ms != null ? ` · ${esc(m.latency_ms)} ms` : ''}${m.fallback_used ? ' · fallback used' : ''}</div><div class="answer">${esc(m.text)}</div>${tools ? `<details class="sources"><summary class="muted">Tool calls (${m.tool_calls.length})</summary>${tools}</details>` : ''}${cites ? `<details class="sources" ${m.citations.length ? '' : ''}><summary class="muted">Sources (${m.citations.length})</summary>${cites}</details>` : ''}</div>`;
+  }).join('');
+  log.scrollTop = log.scrollHeight;
+}
+
+async function sendQuestion() {
+  const input = document.getElementById('question');
+  const question = input.value.trim();
+  const promptVersion = document.getElementById('promptVersion').value;
+  const useAgent = document.getElementById('useAgent').value === 'true';
+  const err = document.getElementById('chatError');
+  err.textContent = '';
+  if (!question) return;
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  state.chat.push({ role: 'user', text: question });
+  renderChat();
+  input.value = '';
+  try {
+    const data = await api('/api/chat', { method: 'POST', body: JSON.stringify({ question, prompt_version: promptVersion, use_agent: useAgent }) });
+    state.chat.push({
+      role: 'assistant',
+      text: data.answer,
+      citations: data.citations || [],
+      refused: data.refused,
+      prompt_version: data.prompt_version,
+      provider: data.provider,
+      latency_ms: data.latency_ms,
+      fallback_used: data.fallback_used,
+      tool_calls: data.tool_calls || [],
+      mode: data.mode
+    });
+    renderChat();
+    if ((data.tool_calls || []).some(t => t.name === 'create_ticket_draft')) {
+      loadTickets();
+    }
+  } catch (e) {
+    err.textContent = e.message;
+    state.chat.push({ role: 'assistant', text: `Error: ${e.message}`, citations: [], refused: true, prompt_version: promptVersion, provider: '', tool_calls: [], mode: 'error' });
+    renderChat();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function loadHealth() {
+  try {
+    const h = await api('/health');
+    document.getElementById('healthPill').textContent = `${h.status} · ${h.provider} · ${h.documents} docs · ${h.chunks} chunks`;
+  } catch (e) {
+    document.getElementById('healthPill').textContent = 'API unavailable';
+  }
+}
+
+async function loadDocs() {
+  const el = document.getElementById('docsTable');
+  try {
+    const docs = await api('/api/documents');
+    state.docs = docs;
+    if (!docs.length) { el.innerHTML = '<div class="muted">No documents indexed.</div>'; return; }
+    el.innerHTML = `<table><thead><tr><th>Title</th><th>File</th><th>Pages</th><th>Chunks</th><th></th></tr></thead><tbody>${docs.map(d => `<tr><td>${esc(d.title || d.filename)}</td><td>${esc(d.filename)}</td><td>${esc(d.pages)}</td><td>${esc(d.chunks)}</td><td><button class="danger" onclick="deleteDoc('${esc(d.id)}')">Delete</button></td></tr>`).join('')}</tbody></table>`;
+  } catch (e) {
+    el.innerHTML = `<div class="error">${esc(e.message)}</div>`;
+  }
+}
+
+async function uploadDocument() {
+  const fileInput = document.getElementById('docFile');
+  const title = document.getElementById('docTitle').value.trim();
+  const msg = document.getElementById('uploadMsg');
+  msg.className = 'muted';
+  msg.textContent = '';
+  if (!fileInput.files.length) { msg.textContent = 'Choose a file first.'; return; }
+  const btn = document.getElementById('uploadBtn');
+  btn.disabled = true;
+  try {
+    const form = new FormData();
+    form.append('file', fileInput.files[0]);
+    if (title) form.append('title', title);
+    const doc = await api('/api/documents/upload', { method: 'POST', body: form });
+    msg.className = 'ok';
+    msg.textContent = `Indexed ${doc.filename} (${doc.chunks} chunks).`;
+    fileInput.value = '';
+    document.getElementById('docTitle').value = '';
+    await loadDocs();
+    await loadHealth();
+  } catch (e) {
+    msg.className = 'error';
+    msg.textContent = e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteDoc(id) {
+  if (!confirm('Delete this document and its indexed chunks?')) return;
+  try {
+    await api(`/api/documents/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    await loadDocs();
+    await loadHealth();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function loadTickets() {
+  const draftsEl = document.getElementById('draftsTable');
+  const ticketsEl = document.getElementById('ticketsTable');
+  try {
+    const [drafts, tickets] = await Promise.all([api('/api/tickets/drafts'), api('/api/tickets')]);
+    state.drafts = drafts;
+    state.tickets = tickets;
+    const pending = drafts.filter(d => d.status === 'pending_approval');
+    if (!pending.length) {
+      draftsEl.innerHTML = '<div class="muted">No pending drafts.</div>';
+    } else {
+      draftsEl.innerHTML = `<table><thead><tr><th>Draft</th><th>Subject</th><th>Order</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody>${pending.map(d => `<tr><td>${esc(d.id)}</td><td>${esc(d.subject)}<div class="muted">${esc(d.description)}</div></td><td>${esc(d.order_id || '')}</td><td>${esc(d.priority)}</td><td><span class="status pending">pending</span></td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button onclick="approveDraft('${esc(d.id)}')">Approve</button><button class="danger" onclick="rejectDraft('${esc(d.id)}')">Reject</button></div></td></tr>`).join('')}</tbody></table>`;
+    }
+    if (!tickets.length) {
+      ticketsEl.innerHTML = '<div class="muted">No tickets yet. Tickets are created only when a human approves a draft.</div>';
+    } else {
+      ticketsEl.innerHTML = `<table><thead><tr><th>Ticket</th><th>Draft</th><th>Subject</th><th>Order</th><th>Priority</th><th>Approved by</th></tr></thead><tbody>${tickets.map(t => `<tr><td>${esc(t.id)}</td><td>${esc(t.draft_id)}</td><td>${esc(t.subject)}</td><td>${esc(t.order_id || '')}</td><td>${esc(t.priority)}</td><td>${esc(t.approved_by)}</td></tr>`).join('')}</tbody></table>`;
+    }
+  } catch (e) {
+    draftsEl.innerHTML = `<div class="error">${esc(e.message)}</div>`;
+  }
+}
+
+async function approveDraft(id) {
+  const reviewer = document.getElementById('reviewer').value.trim() || 'support.lead';
+  try {
+    await api(`/api/tickets/drafts/${encodeURIComponent(id)}/approve`, { method: 'POST', body: JSON.stringify({ reviewer }) });
+    await loadTickets();
+    await loadHealth();
+  } catch (e) { alert(e.message); }
+}
+
+async function rejectDraft(id) {
+  const reviewer = document.getElementById('reviewer').value.trim() || 'support.lead';
+  const reason = prompt('Rejection reason (optional):') || '';
+  try {
+    await api(`/api/tickets/drafts/${encodeURIComponent(id)}/reject`, { method: 'POST', body: JSON.stringify({ reviewer, reason: reason || null }) });
+    await loadTickets();
+  } catch (e) { alert(e.message); }
+}
+
+async function loadEvaluation() {
+  const meta = document.getElementById('evalMeta');
+  const table = document.getElementById('evalTable');
+  const notes = document.getElementById('evalNotes');
+  try {
+    const data = await api('/api/evaluations/latest');
+    meta.textContent = `Generated ${data.generated_at || ''} · ${data.question_count || ''} questions · ${data.answerable_count || ''} answerable · ${data.unanswerable_count || ''} unanswerable · retrieval k=${data.retrieval_k || ''}`;
+    const rows = (data.runs || []).map(r => {
+      const m = (r.metrics && r.metrics.final) || {};
+      const pct = v => (v == null ? '' : (Number(v) * 100).toFixed(1) + '%');
+      const ms = v => (v == null ? '' : Number(v) + ' ms');
+      return `<tr><td>${esc(r.provider)}</td><td>${esc(r.prompt_version)}</td><td>${pct(m.retrieval_hit_rate)}</td><td>${Number(m.mrr || 0).toFixed(3)}</td><td>${pct(m.answered_rate)}</td><td>${pct(m.correct_refusal_rate)}</td><td>${pct(m.full_correct_rate)}</td><td>${pct(m.faithfulness_rate)}</td><td>${esc(m.hallucination_count)}</td><td>${ms(m.latency_ms_p50)}</td></tr>`;
+    }).join('');
+    table.innerHTML = `<table><thead><tr><th>Engine</th><th>Prompt</th><th>Hit@k</th><th>MRR</th><th>Answer rate</th><th>Correct refusals</th><th>Fully correct</th><th>Faithfulness</th><th>Hallucinations</th><th>p50 latency</th></tr></thead><tbody>${rows}</tbody></table>`;
+    notes.innerHTML = '<strong>Notes:</strong> Offline engine is deterministic/extractive (v1/v2 identical by design). HF run uses a small local CPU model; raw uncited outputs were guarded and fell back to grounded extraction, so final hallucinations stayed at 0. Gemini path is implemented but was not benchmarked in this environment (no API key).';
+  } catch (e) {
+    meta.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+    table.innerHTML = '';
+  }
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    ['chat','documents','tickets','evaluation'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+    });
+    if (tab === 'documents') loadDocs();
+    if (tab === 'tickets') loadTickets();
+    if (tab === 'evaluation') loadEvaluation();
+  });
+});
+
+document.getElementById('question').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) sendQuestion();
+});
+
+loadHealth();
+loadDocs();
+</script>
+</body>
+</html>

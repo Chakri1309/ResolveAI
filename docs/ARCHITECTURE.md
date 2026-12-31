@@ -2,14 +2,14 @@
 
 ResolveAI is a retrieval-augmented customer support agent for the fictional home-appliance store **Haven Home**. It answers product, policy and warranty questions from uploaded documents with numbered citations, refuses when the documents do not contain evidence, looks up orders through a REST tool, and drafts support tickets that only a human reviewer can approve.
 
-The codebase is deliberately small: one FastAPI application, one Streamlit client, a SQLite metadata store, a Chroma vector collection and a single-file evaluation harness.
+The codebase is deliberately small: one FastAPI application, one built-in web client, a SQLite metadata store, a Chroma vector collection and a single-file evaluation harness.
 
 ## System overview
 
 ```mermaid
 flowchart LR
     subgraph Client
-        UI["Streamlit UI<br/>ui/streamlit_app.py"]
+        UI["Web UI<br/>ui/index.html"]
         APIClient["HTTP clients / Swagger"]
     end
 
@@ -195,7 +195,7 @@ app/
   schemas.py     Pydantic request/response models
   config.py      environment-driven settings
 ui/
-  streamlit_app.py  Chat, Documents, Tickets, Evaluation pages
+  index.html       Chat, Documents, Tickets, Evaluation UI
 scripts/
   run_eval.py    prompt comparison CLI
   generate_sample_docs.py  sample PDF generator (ReportLab)
@@ -207,3 +207,4 @@ docs/
   ARCHITECTURE.md, EVALUATION.md, screenshots/
 tests/           pytest suite (unit + live-server integration)
 ```
+
